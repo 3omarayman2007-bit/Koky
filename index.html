@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <meta property="og:title" content="For You" />
+  <meta property="og:description" content="A small note and six cards made just for you." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --card: #ffffff;
+      --text: #2b2623;
+      --muted: #6e655f;
+      --accent: #c96442;
+      --accent-soft: #faece6;
+      --border: #eee3dc;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 28px 18px 60px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(43, 38, 35, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 24px 0 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .note-card {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .note-card:hover,
+    .note-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      gap: 12px;
+    }
+
+    .toggle-hint {
+      font-size: 0.85rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .note-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .note-card.open {
+      background: #fffdfb;
+      border-color: var(--accent);
+    }
+
+    .note-card.open .note-body {
+      display: block;
+    }
+
+    .surprise-box {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    button.surprise-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button.surprise-btn:hover {
+      opacity: 0.92;
+    }
+
+    .surprise-message {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .surprise-message.show {
+      display: block;
+    }
+
+    .final-reveal {
+      display: none;
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(201, 100, 66, 0.1);
+      animation: fadeSlideIn 0.45s ease;
+    }
+
+    .final-reveal.show {
+      display: block;
+    }
+
+    .final-phrase {
+      font-size: clamp(1.45rem, 4vw, 1.95rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .note-card,
+      button.surprise-btn,
+      .final-reveal {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Just Because</div>
+      <h1>Thinking of You</h1>
+      <p>A queen like you deserves the world.</p>
+    </section>
+
+    <h2 class="section-title">Open the cards</h2>
+    <div class="cards">
+      <button type="button" class="note-card" aria-expanded="false" onclick="toggleCard(this)">
+        <span class="note-header">
+          <span>1. What I appreciate about you</span>
+          <span class="toggle-hint">Tap to open</span>
+        </span>
+        <span class="note-body">
+          Having you around makes ordinary days lighter and conversations easier. I genuinely appreciate the warmth you bring.
+        </span>
+      </button>
+
+      <button type="button" class="note-card" aria-expanded="false" onclick="toggleCard(this)">
+        <span class="note-header">
+          <span>2. A wish for you</span>
+          <span class="toggle-hint">Tap to open</span>
+        </span>
+        <span class="note-body">
+          Wishing you calm days, good news, peace of mind, and plenty of moments that make you smile effortlessly.
+        </span>
+      </button>
+
+      <button type="button" class="note-card" aria-expanded="false" onclick="toggleCard(this)">
+        <span class="note-header">
+          <span>3. A small reminder</span>
+          <span class="toggle-hint">Tap to open</span>
+        </span>
+        <span class="note-body">
+          Even on busy or heavy days, take things gently—someone is always cheering for you and wishing you the best.
+        </span>
+      </button>
+
+      <button type="button" class="note-card" aria-expanded="false" onclick="toggleCard(this)">
+        <span class="note-header">
+          <span>4. Little things I admire</span>
+          <span class="toggle-hint">Tap to open</span>
+        </span>
+        <span class="note-body">
+          I really admire your heart, your energy, and the way you show up as yourself without trying too hard.
+        </span>
+      </button>
+
+      <button type="button" class="note-card" aria-expanded="false" onclick="toggleCard(this)">
+        <span class="note-header">
+          <span>5. For a tired day</span>
+          <span class="toggle-hint">Tap to open</span>
+        </span>
+        <span class="note-body">
+          Even on your most exhausted days, you're still my favorite person and I love the messy, tired, honest version of you just as much.
+        </span>
+      </button>
+
+      <button type="button" class="note-card" data-last-card="true" aria-expanded="false" onclick="toggleCard(this)">
+        <span class="note-header">
+          <span>6. Looking ahead</span>
+          <span class="toggle-hint">Tap to open</span>
+        </span>
+        <span class="note-body">
+          Here's to more good conversations, small wins, and days that feel genuinely kind to you.
+        </span>
+      </button>
+    </div>
+
+    <section class="surprise-box">
+      <button type="button" class="surprise-btn" onclick="showSurprise()">Tap for one last note</button>
+      <div class="surprise-message" id="surpriseMsg" aria-live="polite">
+        No occasion at all just wanted to remind you that you're my favorite person and I'm really glad it's you.
+      </div>
+    </section>
+
+    <section class="final-reveal" id="finalReveal" aria-live="polite">
+      <div class="final-phrase">I will always choose you</div>
+    </section>
+  </main>
+
+  <script>
+    let shownOnceAfterLastCard = false;
+
+    function toggleCard(card) {
+      const isOpen = card.classList.toggle("open");
+      card.setAttribute("aria-expanded", String(isOpen));
+      const hint = card.querySelector(".toggle-hint");
+      hint.textContent = isOpen ? "Close" : "Tap to open";
+
+      if (card.dataset.lastCard === "true" && !shownOnceAfterLastCard) {
+        shownOnceAfterLastCard = true;
+        const finalEl = document.getElementById("finalReveal");
+        finalEl.classList.add("show");
+        finalEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function showSurprise() {
+      const msg = document.getElementById("surpriseMsg");
+      msg.classList.add("show");
+    }
+  </script>
+</body>
+</html>
